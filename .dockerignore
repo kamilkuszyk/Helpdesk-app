@@ -1,7 +1,15 @@
+# Do obrazu trafiają tylko pliki aplikacji (CIS Docker Benchmark:
+# żadnych sekretów, historii git ani plików roboczych w obrazie)
 node_modules
 .env
+.env.*
 .git
+.github
 *.log
 .DS_Store
-README.md
+*.md
 docs
+infra
+*.pdf
+*.docx
+docker-compose.yml

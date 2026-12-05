@@ -52,7 +52,7 @@ function extraHeaders(req, res, next) {
     // wyłączamy funkcje przeglądarki, których aplikacja nie potrzebuje
     res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=()');
     // strony z danymi użytkownika nie trafiają do cache przeglądarki ani serwerów pośrednich
-    res.set('Cache-Control', 'no-store');
+    res.set('Cache-Control', 'no-store, max-age=0'); // wartość zalecana przez OWASP Secure Headers
     next();
 }
 

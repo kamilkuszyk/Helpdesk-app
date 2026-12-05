@@ -75,6 +75,8 @@ router.post('/logout', async (req, res) => {
     if (req.user) await logEvent(req, 'logout', { userId: req.user.id, username: req.user.username });
     req.session.destroy(() => {
         res.clearCookie(SESSION_COOKIE, COOKIE_OPTIONS);
+        // OWASP Secure Headers: przy wylogowaniu przeglądarka czyści cache, ciasteczka i pamięć strony
+        res.set('Clear-Site-Data', '"cache","cookies","storage"');
         res.redirect('/login');
     });
 });
